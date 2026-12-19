@@ -17,9 +17,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="m-0 w-full max-w-[960px] text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight"
+          className="m-0 w-full max-w-[960px] text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight text-center"
         >
-          <Craftsman text="Life in Design" className="aspect-4/1 w-full" />
+          <Craftsman text="Life in Technology" className="aspect-4/1 w-full mx-auto" />
         </motion.h1>
 
         <motion.p
@@ -28,14 +28,14 @@ export default function Hero() {
           transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mt-16 max-w-2xl text-center text-white/40 text-sm md:text-base leading-relaxed font-quicklime tracking-wide"
         >
-          Crafting digital experiences where complexity becomes simplicity. Every project starts with a blank screen and ends with something that feels obvious.
+          A computer science student exploring the intersection of technology and creativity.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="mt-10"
+          className="mt-auto mb-10"
         >
           <motion.div
             animate={{ y: [0, 6, 0] }}
