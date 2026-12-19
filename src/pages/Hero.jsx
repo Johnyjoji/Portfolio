@@ -12,30 +12,32 @@ export default function Hero() {
         wander
         className="z-[1]"
       />
-      <div className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-7 pt-[4em] pb-10 select-none">
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="m-0 w-full max-w-[960px] text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight text-center"
-        >
-          <Craftsman text="Life in Technology" className="aspect-4/1 w-full mx-auto" />
-        </motion.h1>
+      <div className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-7 pb-10 select-none">
+        <div className="w-full max-w-[960px] text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            className="m-0 text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight"
+          >
+            <Craftsman text="Life in Technology" className="aspect-4/1 w-full mx-auto" />
+          </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-16 max-w-2xl text-center text-white/40 text-sm md:text-base leading-relaxed font-quicklime tracking-wide"
-        >
-          A computer science student exploring the intersection of technology and creativity.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-16 max-w-2xl mx-auto text-white/40 text-sm md:text-base leading-relaxed font-quicklime tracking-wide"
+          >
+            A computer science student exploring the intersection of technology and creativity.
+          </motion.p>
+        </div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="mt-auto mb-10"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2"
         >
           <motion.div
             animate={{ y: [0, 6, 0] }}
