@@ -1,18 +1,15 @@
 import Craftsman from "../Components/Craftsman";
-
-const HERO_BG = "#181f2a";
+import AsciiField from "../Components/AsciiField";
 
 function Hero() {
   return (
-    <section className="relative isolate min-h-svh w-full overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: HERO_BG }}
-        aria-hidden
-      />
-      <div
-        className="absolute inset-0 bg-[url('/bg.png')] bg-cover bg-bottom bg-no-repeat"
-        aria-hidden
+    <section className="relative isolate min-h-svh w-full overflow-hidden bg-black">
+      <AsciiField
+        colors={["#4d5fff", "#8a96ff", "#e4e7ff"]}
+        characters=" .:-+x*#%@"
+        cell={11}
+        wander
+        className="z-[1]"
       />
       <div className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-7 pt-[3em] pb-10 select-none">
         <h3>
