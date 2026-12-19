@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const FONT_FAMILY = '"Racleys", sans-serif';
 const TEX_WIDTH = 2048;
@@ -32,101 +32,12 @@ function drawTextTexture(textCtx, text, width, height) {
   textCtx.fillText(text, centerX, centerY);
 }
 
-function measureSubtitleLayout(text, subtitle, width, height) {
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-
-  const { fontSize, centerX, centerY, mainWidth } = layoutTitleText(
-    ctx,
-    text,
-    width,
-    height
-  );
-
-  let subSize = Math.max(20, Math.floor(fontSize * 0.24));
-  ctx.font = `${subSize}px ${FONT_FAMILY}`;
-
-  const subMaxWidth = mainWidth * 0.85;
-  while (subSize > 16 && ctx.measureText(subtitle).width > subMaxWidth) {
-    subSize -= 2;
-    ctx.font = `${subSize}px ${FONT_FAMILY}`;
-  }
-
-  const anchorX = centerX + mainWidth / 2;
-  const anchorY = centerY + fontSize * 0.34;
-
-  return {
-    rightPct: ((width - anchorX) / width) * 100,
-    topPct: (anchorY / height) * 100,
-    fontSizeRatio: subSize / height,
-  };
-}
-
 export default function Craftsman({
-  text = "Digital Craftsman",
-  subtitle,
+  text = "Life in Design",
   className = "",
 }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const [subtitleLayout, setSubtitleLayout] = useState(null);
-  const [subtitleFontSize, setSubtitleFontSize] = useState(0);
-
-  useEffect(() => {
-    if (!subtitle) {
-      setSubtitleLayout(null);
-      return;
-    }
-
-    let cancelled = false;
-
-    const updateLayout = async () => {
-      try {
-        await document.fonts.load(`140px ${FONT_FAMILY}`);
-      } catch {
-        /* use fallback if custom font is unavailable */
-      }
-      if (cancelled) return;
-
-      const layout = measureSubtitleLayout(
-        text,
-        subtitle,
-        TEX_WIDTH,
-        TEX_HEIGHT
-      );
-      setSubtitleLayout(layout);
-
-      const height = containerRef.current?.getBoundingClientRect().height;
-      if (layout && height) {
-        setSubtitleFontSize(layout.fontSizeRatio * height);
-      }
-    };
-
-    updateLayout();
-
-    const container = containerRef.current;
-    if (!container) return () => { cancelled = true; };
-
-    const resizeObserver = new ResizeObserver(() => {
-      const layout = measureSubtitleLayout(
-        text,
-        subtitle,
-        TEX_WIDTH,
-        TEX_HEIGHT
-      );
-      if (!layout) return;
-      setSubtitleLayout(layout);
-      const height = container.getBoundingClientRect().height;
-      setSubtitleFontSize(layout.fontSizeRatio * height);
-    });
-    resizeObserver.observe(container);
-
-    return () => {
-      cancelled = true;
-      resizeObserver.disconnect();
-    };
-  }, [text, subtitle]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -281,31 +192,15 @@ export default function Craftsman({
     };
   }, [text]);
 
-  const label = subtitle ? `${text}, ${subtitle}` : text;
-
   return (
     <div
       ref={containerRef}
       className={`relative w-full ${className}`}
-      aria-label={label}
+      aria-label={text}
       role="img"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
-      {subtitle && subtitleLayout ? (
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute font-heather whitespace-nowrap text-yellow-200"
-          style={{
-            right: `${subtitleLayout.rightPct}%`,
-            top: `${subtitleLayout.topPct}%`,
-            fontSize: subtitleFontSize,
-            lineHeight: 1,
-          }}
-        >
-          {subtitle}
-        </p>
-      ) : null}
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{text}</span>
     </div>
   );
 }
