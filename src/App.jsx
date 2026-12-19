@@ -6,7 +6,7 @@ import Projects from "./Components/Projects";
 
 function App() {
   return (
-    <div className="w-full min-h-full bg-[#181f2a] text-white">
+    <div className="w-full min-h-full bg-black text-white">
       <Navbar />
       <Hero />
       <div className="px-7">

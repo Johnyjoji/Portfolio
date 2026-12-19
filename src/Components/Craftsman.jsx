@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const FONT_FAMILY = '"Heather green", serif';
+const FONT_FAMILY = '"Racleys", sans-serif';
 const TEX_WIDTH = 2048;
 const TEX_HEIGHT = 512;
 
@@ -164,14 +164,12 @@ export default function Craftsman({
       `
       precision mediump float;
       uniform sampler2D uTexture;
-      uniform vec2 uOffset;
       uniform vec3 uColor;
       varying vec2 vUv;
 
       void main() {
-        vec2 distortedUv = vUv + vec2(uOffset.x, -uOffset.y);
-        vec4 texel = texture2D(uTexture, distortedUv);
-        gl_FragColor = vec4(uColor * texel.a * 1.5, texel.a);
+        vec4 texel = texture2D(uTexture, vUv);
+        gl_FragColor = vec4(uColor * texel.a, texel.a);
       }
     `
     );
@@ -205,14 +203,13 @@ export default function Craftsman({
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
     const textureLocation = gl.getUniformLocation(program, "uTexture");
-    const offsetLocation = gl.getUniformLocation(program, "uOffset");
     const colorLocation = gl.getUniformLocation(program, "uColor");
     const aspectLocation = gl.getUniformLocation(program, "uAspect");
     const texAspectLocation = gl.getUniformLocation(program, "uTexAspect");
     const texAspect = textCanvas.width / textCanvas.height;
 
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
     const updateTexture = () => {
       drawTextTexture(textCtx, text, textCanvas.width, textCanvas.height);
@@ -231,19 +228,9 @@ export default function Craftsman({
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
 
-      const offsetAmount = 0.005;
-      const channels = [
-        { color: [1, 0, 0], offset: [offsetAmount, 0] },
-        { color: [0, 1, 0], offset: [0, 0] },
-        { color: [0, 0, 1], offset: [-offsetAmount, 0] },
-      ];
-
-      channels.forEach(({ color, offset }) => {
-        gl.uniform2fv(offsetLocation, offset);
-        gl.uniform3fv(colorLocation, color);
-        gl.uniform1i(textureLocation, 0);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      });
+      gl.uniform3fv(colorLocation, [1, 1, 1]);
+      gl.uniform1i(textureLocation, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
     const setCanvasSize = () => {
