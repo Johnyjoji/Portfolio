@@ -12,12 +12,12 @@ export default function Hero() {
         wander
         className="z-[1]"
       />
-      <div className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-7 pt-[3em] pb-10 select-none">
+      <div className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-7 pt-[4em] pb-10 select-none">
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="m-0 w-full max-w-[960px] text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="m-0 w-full max-w-[960px] text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight"
         >
           <Craftsman text="Life in Design" className="aspect-4/1 w-full" />
         </motion.h1>
@@ -25,8 +25,8 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 max-w-2xl text-center text-white/50 text-base md:text-lg leading-relaxed font-quicklime tracking-wide"
+          transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-16 max-w-2xl text-center text-white/40 text-sm md:text-base leading-relaxed font-quicklime tracking-wide"
         >
           Crafting digital experiences where complexity becomes simplicity. Every project starts with a blank screen and ends with something that feels obvious.
         </motion.p>
@@ -34,18 +34,18 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.8, duration: 1 }}
-          className="mt-14"
+          transition={{ delay: 1, duration: 1 }}
+          className="mt-10"
         >
           <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="flex flex-col items-center gap-2 text-white/40"
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-1.5 text-white/30"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
-            <span className="text-xs tracking-widest uppercase font-quicklime">Scroll</span>
+            <span className="text-[10px] tracking-widest uppercase font-quicklime">Scroll</span>
           </motion.div>
         </motion.div>
       </div>
