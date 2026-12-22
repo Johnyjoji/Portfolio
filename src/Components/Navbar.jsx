@@ -1,79 +1,47 @@
-import { useState, useEffect } from "react";
+import  {useState} from 'react'
+function Navbar(){
+    const pages=[
+        {name:"Work",path:'#work'},
+        {name:"About",path:'#about'},
+        {name:"Contact",path:'#contact'}
+    ];
 
-const pages = [
-  { name: "Work", path: "#work" },
-  { name: "About", path: "#about" },
-  { name: "Contact", path: "#contact" },
-];
+    const [isVisible,setIsVisible] = useState(false);
 
-export default function Navbar() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+    const clickhandle = () => setIsVisible(!isVisible);
+    // const itemclick = () => setIsVisible(false);
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(document.documentElement.scrollTop > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
-  const open = () => setIsVisible(true);
-  const close = () => setIsVisible(false);
+    return(
+        <div className="fixed inset-x-0 top-0 z-20 flex h-[3em] items-center justify-between border-b border-[#252d3a] bg-[#181f2a]/85 px-4 backdrop-blur-xl select-none">
+            <div onMouseEnter={clickhandle} onMouseLeave={clickhandle} className='relative'>
+                <button className="border border-transparent
+                                hover:bg-slate-600 transition  rounded-full 
+                                p-5 py-1 font-emerland text-xl relative cursor-pointer" >
+                    Menu
+                    
+                </button>
+                {isVisible &&(
+                    <div className='h-fit w-fit p-4 bg-blue-950 absolute top-full left-0 rounded-2xl transition'>
+                        <ul className='flex gap-2 flex-col'>
+                        {pages.map((page,index)=>(
+                                <li key={index}>
+                                    <a className='text-white h-full w-full' href={page.path} >
+                                        <div className=" hover:bg-blue-900 rounded-xl px-3 py-1">
+                                            {page.name}
+                                        </div>
+                                    </a>
+                                </li>
+                        ))}
+                        </ul>
+                    </div>
+                )}
+            </div>
+            <a href="#" className="font-nagasaki text-3xl -mb-2">JOHNY JOJI<span className="text-slate-400">.dev</span></a>
+            <button>dark</button>
 
-  return (
-    <nav
-      className={`fixed inset-x-0 top-0 z-50 h-[4em] backdrop-blur-xl px-6 flex justify-between items-center border-b select-none transition-all duration-300 ${
-        isScrolled
-          ? "bg-black/90 border-white/10"
-          : "bg-black/60 border-white/5"
-      }`}
-    >
-      <div className="flex items-center gap-8">
-        <button
-          onMouseEnter={open}
-          onMouseLeave={close}
-          onFocus={open}
-          onBlur={close}
-          className="px-5 py-3 text-sm font-emerland text-white/70 hover:text-white transition-colors rounded-full hover:bg-white/5"
-        >
-          Menu
-        </button>
-
-        <div className="hidden md:flex items-center gap-6">
-          {pages.map((page) => (
-            <a
-              key={page.name}
-              href={page.path}
-              className="px-4 py-2 text-sm font-medium text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/5"
-            >
-              {page.name}
-            </a>
-          ))}
         </div>
-
-        <a href="#" className="font-nagasaki text-4xl sm:text-5xl tracking-tight">
-          JOHNY JOJI<span className="text-slate-400">.dev</span>
-        </a>
-
-        <div className="w-[4rem]" />
-      </div>
-
-      {isVisible && (
-        <div className="absolute left-0 top-full mt-2 w-40 p-3 bg-black/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl">
-          <ul className="flex flex-col gap-1">
-            {pages.map((page, index) => (
-              <li key={index}>
-                <a
-                  href={page.path}
-                  onClick={close}
-                  className="block px-4 py-2 text-base font-medium text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/5"
-                >
-                  {page.name}
-              </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </nav>
-  );
+    );
 }
+
+export default Navbar
