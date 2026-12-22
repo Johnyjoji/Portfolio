@@ -12,14 +12,16 @@ export default function Hero() {
         className="z-[1]"
       />
       <div className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-7 pt-[4em] pb-10 select-none">
-        <motion.h1
+        <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="m-0 w-full max-w-[960px] text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight text-center"
+          className="flex aspect-4/1 w-full max-w-[960px] flex-col items-center justify-center"
         >
-          Life in Technology
-        </motion.h1>
+          <h1 className="m-0 text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight text-center">
+            Life in Technology
+          </h1>
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
